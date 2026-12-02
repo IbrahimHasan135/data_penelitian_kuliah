@@ -54,11 +54,11 @@ def potential_value(s: float, m: float, alpha: float, beta: float) -> float:
 
 def minimum_ratio(m2: float, alpha: float, beta: float) -> tuple[float | None, float | None]:
     """Return min_{s>=0} U(s)/s and its location for the p4-q6 potential."""
-    if beta > TOL:
+    if beta > 0.0:
         s_star = max(0.0, alpha / (2.0 * beta))
         value = m2 - alpha * s_star + beta * s_star * s_star
         return value, s_star
-    if abs(beta) <= TOL and alpha <= TOL:
+    if beta == 0.0 and alpha <= 0.0:
         return m2, 0.0
     # For beta < 0, or beta == 0 with alpha > 0, the ratio falls without bound.
     return None, None
@@ -66,7 +66,7 @@ def minimum_ratio(m2: float, alpha: float, beta: float) -> tuple[float | None, f
 
 def potential_gates(m: float, alpha: float, beta: float, omega: float | None) -> dict[str, Any]:
     m2 = m * m
-    bounded = beta > TOL or (abs(beta) <= TOL and alpha <= TOL)
+    bounded = beta > 0.0 or (beta == 0.0 and alpha <= 0.0)
     ratio_min, s_at_min = minimum_ratio(m2, alpha, beta)
 
     vacuum_global = (
