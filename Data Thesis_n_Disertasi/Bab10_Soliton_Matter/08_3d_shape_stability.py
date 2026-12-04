@@ -112,7 +112,8 @@ def main():
     arr = np.asarray(rows)
     summary = {
         "profile_omega": prof["omega"], "profile_index": prof["index"],
-        "grid": n, "dx": a.dx, "dt": dt, "rmax_box": float(coord[-1]-coord[0]),
+        "grid": n, "dx": a.dx, "dt": dt, "periodic_box_length": float(n*a.dx),
+        "half_box_extent": float(abs(coord[0])),
         "deformation": a.deformation, "tmax": a.tmax, "steps": steps,
         "relative_energy_drift": float(np.max(np.abs(arr[:, 1]-arr[0, 1]))/max(abs(arr[0, 1]), 1e-30)),
         "relative_charge_drift": float(np.max(np.abs(arr[:, 2]-arr[0, 2]))/max(abs(arr[0, 2]), 1e-30)),
