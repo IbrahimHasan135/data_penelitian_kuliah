@@ -30,49 +30,31 @@ def main():
     Kuf=diags(-g*f); Kfu=diags(-2*g*f)
     K=bmat([[Kuu,Z,Kuf],[Z,Kvv,Z],[Kfu,Z,Kzz]],format="csr")
     C=bmat([[Z,(-2*w)*I,Z],[(2*w)*I,Z,Z],[Z,Z,Z]],format="csr")
-    Z3=identity(3*n,format="csr")*0.0
-    I3=identity(3*n,format="csr")
+    I3=identity(3*n,format="csr"); Z3=I3*0.0
     Astate=bmat([[Z3,I3],[K,C]],format="csr")
     nev=min(max(2,a.modes),Astate.shape[0]-2)
-    # LR selection is poorly conditioned when most stable modes lie near the imaginary axis.
-    # Shift-invert samples modes near several positive growth rates instead.
-    shifts=[0.05,0.25,0.75,1.5]
-    ncv=min(Astate.shape[0]-1,max(60,4*nev+1))
-    mode_values=[]; attempts=[]
+    # Sparse shift-invert samples multiple parts of the spectrum. ARPACK may
+    # return only partial results; preserve those but label the search inconclusive.
+    shifts=[0.001,0.05,0.25,0.75,1.5,0.25+0.25j,0.25-0.25j]
+    sampled=[]; attempts=[]
     for sigma in shifts:
         try:
             vals=eigs(Astate,k=nev,sigma=sigma,which="LM",return_eigenvectors=False,
-                      tol=1e-6,maxiter=50000,ncv=ncv)
-            attempts.append({"sigma":sigma,"status":"converged","count":len(vals)})
+                      tol=1e-7,maxiter=40000,ncv=min(Astate.shape[0],max(2*nev+1,30)))
+            attempts.append({"sigma":str(sigma),"status":"converged","count":len(vals)})
         except ArpackNoConvergence as exc:
-            vals=exc.eigenvalues if exc.eigenvalues is not None else np.array([],dtype=complex)
-            attempts.append({"sigma":sigma,"status":"partial convergence","count":len(vals)})
+            vals=exc.eigenvalues if exc.eigenvalues is not None else []
+            attempts.append({"sigma":str(sigma),"status":"partial_or_no_convergence","count":len(vals)})
         except Exception as exc:
-            vals=np.array([],dtype=complex)
-            attempts.append({"sigma":sigma,"status":f"solver error: {type(exc).__name__}: {exc}","count":0})
+            vals=[]; attempts.append({"sigma":str(sigma),"status":f"failed: {type(exc).__name__}: {exc}","count":0})
         for value in vals:
-            if not any(abs(value-old)<1e-7 for old in mode_values):
-                mode_values.append(complex(value))
-    if not mode_values:
-        raise RuntimeError(f"No eigenvalues converged in shift-invert searches: {attempts}")
-    vals=sorted(mode_values,key=lambda z:z.real,reverse=True)
-    out=Path(a.output_dir); out.mkdir(parents=True,exist_ok=True)
+            if not any(abs(value-old)<1e-7 for old in sampled): sampled.append(value)
+    if not sampled:
+        raise SystemExit("Tidak ada eigenvalue yang berhasil dicuplik. Coba kurangi --points atau ubah --modes.")
+    vals=sorted(sampled,key=lambda z:z.real,reverse=True); out=Path(a.output_dir); out.mkdir(parents=True,exist_ok=True)
     with (out/"linear_stability_eigenvalues.csv").open("w",newline="",encoding="utf-8") as fcsv:
         wr=csv.writer(fcsv); wr.writerow(["mode","growth_rate_real","frequency_imag","classification"])
-        for i,z in enumerate(vals):
-            label="growing candidate" if z.real>1e-6 else "sampled mode; not a stability proof"
-            wr.writerow([i,float(z.real),float(z.imag),label])
-    largest=float(max(z.real for z in vals))
-    summary={"profile_omega":w,"profile_index":q["index"],"angular_sector":"spherical ell=0 only",
-             "search_method":"shift-invert near selected positive real shifts",
-             "shift_attempts":attempts,"sampled_eigenvalue_count":len(vals),
-             "largest_sampled_real_part":largest,
-             "positive_growth_candidate_detected":bool(largest>1e-6),
-             "eigenvalues":[{"real":float(z.real),"imag":float(z.imag)} for z in vals],
-             "conclusion":"A positive sampled real part flags a candidate instability. If none is found, this search is inconclusive and does not establish stability.",
-             "limitations":["Only modes near the listed shifts were sampled; a farther unstable mode could be missed.",
-                            "No ell>0 modes.","Finite radial box and discretization can create spurious eigenvalues.",
-                            "Repeat with different resolution, domain, and shifts before interpreting the spectrum."],
-             "output":"linear_stability_eigenvalues.csv"}
+        for i,z in enumerate(vals): wr.writerow([i,float(z.real),float(z.imag),"growing candidate" if z.real>1e-6 else "non-growing at this resolution"])
+    summary={"profile_omega":w,"profile_index":q["index"],"angular_sector":"spherical ell=0 only","search_method":"multi-shift sparse shift-invert; sampled eigenvalues only","shift_attempts":attempts,"requested_modes_per_shift":nev,"sampled_eigenvalue_count":len(vals),"largest_sampled_real_part":float(max(z.real for z in vals)),"positive_growth_candidate_detected":bool(max(z.real for z in vals)>1e-6),"conclusion":"A positive sampled real part flags a candidate instability. If none is found, this search is inconclusive and does not establish stability.","eigenvalues":[{"real":float(z.real),"imag":float(z.imag)} for z in vals],"limitations":["Only modes near the listed shifts were sampled; a farther unstable mode could be missed.","No ell>0 modes.","Finite radial box and discretization can create spurious eigenvalues.","Repeat with different resolution, domain, and shifts before interpreting the spectrum."],"output":"linear_stability_eigenvalues.csv"}
     (out/"linear_stability_summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",encoding="utf-8"); print(json.dumps(summary,indent=2,ensure_ascii=False))
 if __name__=="__main__":main()
