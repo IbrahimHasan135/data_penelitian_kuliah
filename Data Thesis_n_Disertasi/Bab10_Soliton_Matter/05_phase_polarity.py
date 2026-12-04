@@ -7,6 +7,7 @@ energies. Add --execute for exploratory 3D time evolution of the pair setups.
 import argparse,csv,json,math
 from pathlib import Path
 import numpy as np
+from scipy.integrate import trapezoid
 from types import SimpleNamespace
 from bab10_common import load_branch,select_profile,compute_energy_charge
 
@@ -50,7 +51,7 @@ def main():
     here=Path(__file__).resolve().parent; ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("--profile",type=Path,default=here/"output/profile_branch.npz"); ap.add_argument("--omega",type=float,default=.89); ap.add_argument("--grid",type=int,default=48); ap.add_argument("--dx",type=float,default=.6); ap.add_argument("--separation",type=float,default=12); ap.add_argument("--tmax",type=float,default=3); ap.add_argument("--dt",type=float,default=.05); ap.add_argument("--execute",action="store_true"); ap.add_argument("--output-dir",type=Path,default=here/"output/phase_polarity"); a=ap.parse_args()
     branch=load_branch(a.profile); prof=select_profile(branch,a.omega); p=np.asarray(branch["params"],float); out=a.output_dir; out.mkdir(parents=True,exist_ok=True)
     # Exact symmetry controls on a single isolated profile.
-    f=prof["f"]; h=prof["h"]; omega=prof["omega"]; q0=8*np.pi*omega*np.trapz(prof["r"]**2*f**2,prof["r"])
+    f=prof["f"]; h=prof["h"]; omega=prof["omega"]; q0=8*np.pi*omega*trapezoid(prof["r"]**2*f**2,prof["r"])
     p_obj=SimpleNamespace(m=p[0],alpha=p[1],beta=p[2],Mchi=p[3],lambdachi=p[4],g=p[5])
     one_psi=f.astype(complex); one_pi=-1j*omega*one_psi; one_chidot=np.zeros_like(h)
     Ebase,Qbase=compute_energy_charge(prof["r"],one_psi,one_pi,h,one_chidot,p_obj)
