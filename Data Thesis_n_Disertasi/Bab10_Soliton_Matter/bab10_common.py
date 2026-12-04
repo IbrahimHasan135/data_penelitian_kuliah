@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import json
 import numpy as np
+from scipy.integrate import trapezoid
 
 
 def load_branch(path: Path):
@@ -16,6 +17,12 @@ def load_branch(path: Path):
         if missing:
             raise ValueError(f"File profil tidak memiliki field: {sorted(missing)}")
         out = {k: np.array(data[k]) for k in data.files}
+    # Older profile archives marked the nearly-zero vacuum solution as successful.
+    # Apply the same nontrivial-profile filter when reading both old and new files.
+    core = np.max(np.where(np.isfinite(out["f"]), np.abs(out["f"]), 0.0), axis=1)
+    physical = np.isfinite(core) & (core >= 1e-4)
+    physical &= np.isfinite(out["E"]) & np.isfinite(out["Q"])
+    out["success"] = out["success"].astype(bool) & physical
     valid = np.flatnonzero(out["success"].astype(bool))
     if valid.size == 0:
         raise ValueError("Tidak ada profil sukses di arsip. Periksa parameter, rentang omega, dan output solver.")
@@ -58,7 +65,7 @@ def compute_energy_charge(r, psi, pi, chi, chidot, p):
                + U + Vchi + p.g*chi*s)
     j0 = np.real(1j*(np.conj(psi)*pi - psi*np.conj(pi)))
     w = 4*np.pi*r**2
-    return float(np.trapz(density*w, r)), float(np.trapz(j0*w, r))
+    return float(trapezoid(density*w, r)), float(trapezoid(j0*w, r))
 
 
 def write_json(path: Path, value):
