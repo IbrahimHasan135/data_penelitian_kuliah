@@ -16,12 +16,13 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-dir", type=Path, required=True,
-                    help="Bab11 run folder containing 01_potential, 02_parameter_sweep, 03_perturbations.")
+                    help="Bab11 run folder containing the potential, parameter, perturbation, and shape outputs.")
     a = ap.parse_args()
     root = a.run_dir.expanduser().resolve()
     potential = load(root/"01_potential"/"potential_audit_summary.json")
     sweep = load(root/"02_parameter_sweep"/"parameter_sweep_summary.json")
     dynamics = load(root/"03_perturbations"/"perturbation_robustness_summary.json")
+    shapes = load(root/"04_shape_sweep"/"shape_deformation_sweep_summary.json")
 
     rows = []
     if potential:
@@ -56,6 +57,17 @@ def main() -> None:
                      "limit": "Finite perturbation family and duration; not a proof of nonlinear or nonspherical stability."})
     else:
         rows.append({"question": "Evolusi di bawah gangguan", "evidence": "Perturbation suite output missing", "status": "NOT_RUN", "limit": "Run 03_perturbation_robustness.py with a profile_branch.npz."})
+
+    if shapes:
+        completed = [r for r in shapes["cases"] if r["status"] == "COMPLETED"]
+        ratios = [{"deformation": r["deformation"], "initial": r.get("axis_ratio_initial"),
+                   "final": r.get("axis_ratio_final")} for r in completed]
+        rows.append({"question": "Respons bentuk nonsferis 3D", 
+                     "evidence": f"{len(completed)}/{len(shapes['cases'])} finite-time cases completed; axis ratios={ratios}",
+                     "status": "FINITE_3D_DEFORMATION_SET_RECORDED" if completed else "NO_COMPLETED_CASES",
+                     "limit": "One grid, finite periodic box, and finite deformation set; not a full nonspherical spectrum or proof of stability."})
+    else:
+        rows.append({"question": "Respons bentuk nonsferis 3D", "evidence": "3D shape sweep output missing", "status": "NOT_RUN", "limit": "Run 03_shape_deformation_sweep.py with a profile_branch.npz."})
 
     report = {
         "chapter": 11,

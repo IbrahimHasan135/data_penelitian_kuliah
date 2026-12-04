@@ -30,8 +30,9 @@ Ringkasan untuk ditinjau ada di `decision_report.md`, `decision_report.json`, da
    ```
 
    Profil BVP yang diterima tidak otomatis stabil. Pemindaian parameter terbatas juga tidak membuktikan seluruh ruang parameter.
-3. **Evolusi multi-gangguan** — `03_perturbation_robustness.py` memakai solver evolusi Bab 10 untuk kontrol, gangguan skala positif pada beberapa amplitudo, gangguan skala negatif, benjolan fase, dan noise halus. Pemeriksaan tetap radial dan berjangka waktu terbatas. Ini memperluas uji Bab 10, bukan bukti kestabilan nonlinear umum.
-4. **Matriks keputusan** — `04_decision_report.py` menggabungkan hasil yang ada dan menuliskan batas interpretasi. Putusan akhir tetap perlu menilai apakah asumsi dan uji yang dilakukan cukup untuk mempertahankan, merevisi, atau mengeliminasi kandidat.
+3. **Evolusi multi-gangguan radial** — `03_perturbation_robustness.py` memakai solver evolusi Bab 10 untuk kontrol, gangguan skala positif pada beberapa amplitudo, gangguan skala negatif, benjolan fase, dan noise halus. Pemeriksaan tetap berjangka waktu terbatas dan radial; ini bukan bukti kestabilan nonlinear umum.
+4. **Sensitivitas deformasi 3D** — `03_shape_deformation_sweep.py` menjalankan kontrol dan beberapa amplitudo deformasi nonsferis dengan solver bentuk Bab 10. Uji memakai satu kisi dan kotak periodik, sehingga perlu diulang pada kisi lebih halus dan kotak lebih besar sebelum menarik kesimpulan lebih kuat.
+5. **Matriks keputusan** — `04_decision_report.py` menggabungkan hasil yang ada dan menuliskan batas interpretasi. Putusan akhir tetap perlu menilai apakah asumsi dan uji yang dilakukan cukup untuk mempertahankan, merevisi, atau mengeliminasi kandidat.
 
 ## Konvensi tanda kopling
 

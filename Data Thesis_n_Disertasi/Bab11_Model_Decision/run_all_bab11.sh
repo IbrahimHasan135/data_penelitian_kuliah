@@ -56,6 +56,17 @@ else
     FAILED+=("03 — perturbation suite (profile missing)")
 fi
 
+if [[ -f "$REFERENCE_PROFILE" ]]; then
+    run_step "03b — uji deformasi bentuk nonsferis 3D" \
+        "$PYTHON" "$SCRIPT_DIR/03_shape_deformation_sweep.py" \
+        --profile "$REFERENCE_PROFILE" --omega 0.879090909090909 \
+        --deformations "0,0.025,0.05,0.1" --grid 32 --dx 0.6 --tmax 5 \
+        --output-dir "$RUN_DIR/04_shape_sweep"
+else
+    echo "STATUS: SKIPPED — 03b — profil g=0.05 tidak tersedia"
+    FAILED+=("03b — 3D shape sweep (profile missing)")
+fi
+
 run_step "04 — susun matriks bukti untuk keputusan" \
     "$PYTHON" "$SCRIPT_DIR/04_decision_report.py" --run-dir "$RUN_DIR"
 
