@@ -1,0 +1,38 @@
+{
+  "title": "Bab 9 initial analytical screening",
+  "scope": "canonical complex scalar p4-q6 matter sector only",
+  "not_a_full_master_model": true,
+  "four_interactions_derived": false,
+  "units": "dimensionless/naturalized model units; no SI mapping",
+  "parameters": {
+    "m": 1.0,
+    "alpha": 1.0,
+    "beta": 0.5,
+    "omega": 0.8860132205511224
+  },
+  "analytic_gates": {
+    "potential_bounded_below_for_s_nonnegative": true,
+    "s_zero_is_global_vacuum_minimum": true,
+    "min_U_over_s": 0.5,
+    "s_at_min_U_over_s": 1.0,
+    "qball_necessary_frequency_window_exists": true,
+    "omega_lower_bound": 0.7071067811865476,
+    "omega_upper_bound": 1.0,
+    "reference_omega": 0.8860132205511224,
+    "reference_omega_inside_window": true,
+    "screening_status": "PASS SCREEN: passed initial analytic screening; no solution is proven."
+  },
+  "equations": {
+    "potential": "-alpha*s**2 + beta*s**3 + m**2*s",
+    "dU_ds": "-2*alpha*s + 3*beta*s**2 + m**2",
+    "complex_field_equation": "Box(Psi) + (m^2 - 2*alpha*|Psi|^2 + 3*beta*|Psi|^4)*Psi = 0",
+    "real_component_equation_phi1": "(4*Box_phi_1 - 4*alpha*phi_1**3 - 4*alpha*phi_1*phi_2**2 + 3*beta*phi_1**5 + 6*beta*phi_1**3*phi_2**2 + 3*beta*phi_1*phi_2**4 + 4*m**2*phi_1)/4 = 0",
+    "real_component_equation_phi2": "(4*Box_phi_2 - 4*alpha*phi_1**2*phi_2 - 4*alpha*phi_2**3 + 3*beta*phi_1**4*phi_2 + 6*beta*phi_1**2*phi_2**3 + 3*beta*phi_2**5 + 4*m**2*phi_2)/4 = 0",
+    "linearized_vacuum_mass_squared": "m**2",
+    "linearized_vacuum_dispersion_natural_units": "omega_k^2 = |k|^2 + m^2",
+    "global_u1_current_convention": "j^mu = i*(Psi_conj*d^mu(Psi) - Psi*d^mu(Psi_conj)); this is a model Noether charge, not yet identified with electric charge",
+    "stress_energy_tensor_form": "T_munu = d_mu(Psi_conj)*d_nu(Psi) + d_nu(Psi_conj)*d_mu(Psi) - eta_munu*(d_a(Psi_conj)*d^a(Psi) - U)",
+    "canonical_lagrangian": "L = d_mu(Psi_conj)*d^mu(Psi) - (m^2*s - alpha*s^2 + beta*s^3), s=|Psi|^2"
+  },
+  "interpretation": "This screening cannot establish a stable soliton or derive the four interactions. It checks whether the selected potential is analytically eligible for a later profile/evolution calculation."
+}
