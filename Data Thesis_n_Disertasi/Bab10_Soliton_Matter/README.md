@@ -11,13 +11,20 @@ source venv/bin/activate
 python -m pip install -r "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/requirements.txt"
 ```
 
-Untuk menjalankan rangkaian percobaan 1–7 sekaligus dan menaruh semua hasil pada satu folder bertanggal:
+Untuk menjalankan rangkaian simulasi dan membuat paket gambar Bab 10 sekaligus:
 
 ```bash
 bash "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/run_all_bab10.sh"
 ```
 
-Runner otomatis memakai `venv/bin/python` di root repository jika tersedia. Proses uji pasangan 3D dan beberapa pemindaian profil dapat memerlukan waktu lebih lama. Kemajuan tampil di terminal dan disimpan ke `run.log`; status akhir ada di `run_status.txt`.
+Runner otomatis memakai `venv/bin/python` di root repository jika tersedia. Proses uji pasangan 3D, uji bentuk 3D, dan beberapa pemindaian profil dapat memerlukan waktu lebih lama. Kemajuan tampil di terminal dan disimpan ke `run.log`; status akhir ada di `run_status.txt`. Paket gambar dan keterangannya dibuat di subfolder `figures/`.
+
+Kalau hasil simulasi 1–7 sudah ada dan hanya ingin membuat gambar tanpa mengulang simulasi:
+
+```bash
+python "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/09_plot_bab10_results.py" \
+  "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_YYYYMMDD_HHMMSS"
+```
 
 Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 
@@ -116,6 +123,7 @@ Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 - `output/medium_response/medium_probe.csv`, `medium_response_summary.json`
 - `output/convergence/resolution_comparison.csv`, `resolution_summary.json`
 - `output/shape_stability/shape_stability.csv`, `shape_stability_summary.json`
+- `output/full_run_.../figures/` berisi grafik cabang profil, energi/muatan, spektrum radial, dinamika, pasangan fase, hamburan medium, konvergensi, dan respons bentuk 3D jika datanya tersedia.
 
 ## Interpretasi yang diperbolehkan
 
