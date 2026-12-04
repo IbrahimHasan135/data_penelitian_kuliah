@@ -4,6 +4,7 @@ import argparse,csv,json,math
 from pathlib import Path
 from dataclasses import dataclass
 import numpy as np
+from scipy.integrate import trapezoid
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -30,7 +31,7 @@ def main():
         az[-1]=ac[-1]=0; return az,ac
     def diagnostics(z,v,c,cv):
         E,Q=compute_energy_charge(r,z,v,c,cv,p); density=np.abs(v)**2+np.abs(np.gradient(z,dr))**2+p.m*p.m*np.abs(z)**2-p.alpha*np.abs(z)**4+p.beta*np.abs(z)**6+.5*cv**2+.5*np.gradient(c,dr)**2+.5*p.Mchi**2*c**2+.25*p.lambdachi*c**4+p.g*c*np.abs(z)**2
-        wt=4*np.pi*r*r; R=math.sqrt(max(float(np.trapz(r*r*density*wt,r))/max(E,1e-30),0)); return E,Q,R,float(abs(z[0])),float(np.trapz(4*np.pi*r*r*(.5*cv**2+.5*np.gradient(c,dr)**2+.5*p.Mchi**2*c**2+.25*p.lambdachi*c**4),r))
+        wt=4*np.pi*r*r; R=math.sqrt(max(float(trapezoid(r*r*density*wt,r))/max(E,1e-30),0)); return E,Q,R,float(abs(z[0])),float(trapezoid(4*np.pi*r*r*(.5*cv**2+.5*np.gradient(c,dr)**2+.5*p.Mchi**2*c**2+.25*p.lambdachi*c**4),r))
     E0,Q0,R0,A0,H0=diagnostics(psi,pi,chi,chidot); rows=[]; stride=max(1,steps//200)
     for n in range(steps+1):
         if n%stride==0 or n==steps:
