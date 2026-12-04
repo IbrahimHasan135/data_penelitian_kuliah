@@ -90,6 +90,14 @@ Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 
    Bandingkan $E$, $Q$, dan norma profil pada frekuensi yang sama. Uji batas waktu/domain dan langkah waktu terpisah untuk simulasi dinamik.
 
+8. **Respons terhadap deformasi bentuk 3D**
+
+   ```bash
+   python "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/08_3d_shape_stability.py" --omega 0.89 --deformation 0.05 --grid 40 --dx 0.6 --tmax 5
+   ```
+
+   Menguji satu profil yang sedikit diregangkan pada satu sumbu, dengan medan respons `chi` ikut dideformasi. Ini menambah uji nonradial yang tidak dicakup oleh simulasi radial 04. Ulangi dengan `--deformation 0` sebagai kontrol, lalu ubah ukuran kotak dan resolusi secara terpisah. Batas periodik dan satu durasi uji tetap membatasi kesimpulan.
+
 ## Keluaran utama
 
 - `output/profile_branch.npz`, `profile_branch.csv`, `example_profile.png`
@@ -99,6 +107,7 @@ Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 - `output/phase_polarity/phase_polarity_summary.json` dan CSV evolusi pasangan jika `--execute`
 - `output/medium_response/medium_probe.csv`, `medium_response_summary.json`
 - `output/convergence/resolution_comparison.csv`, `resolution_summary.json`
+- `output/shape_stability/shape_stability.csv`, `shape_stability_summary.json`
 
 ## Interpretasi yang diperbolehkan
 
@@ -107,4 +116,5 @@ Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 - Klaim kestabilan memerlukan spektrum gangguan, evolusi waktu, dan pemeriksaan konvergensi.
 - Simetri fase global memberi muatan Noether bertanda. Itu belum muatan listrik; medan gauge dan pengujian yang sesuai belum ada.
 - Respons medium disebut indeks efektif hanya jika definisi indeks diturunkan dari hubungan dispersi/kecepatan gelombang yang diukur.
-- Jika semua gerbang ini lolos, Bab 10 menetapkan kandidat soliton materi untuk diuji lebih lanjut. Bab ini belum menurunkan empat gaya fundamental.
+- Bab 10 menguji solusi soliton klasik pada model kandidat; hasil numerik belum cukup untuk menyebutnya materi fisik atau menurunkan empat gaya fundamental.
+- Penutup Bab 10 mencatat perlunya Bab 11 khusus untuk menilai apakah model dan sifat soliton yang diperoleh sudah memadai sebagai model materi. Roadmap lama Bab 11–16 bergeser menjadi Bab 12–17.
