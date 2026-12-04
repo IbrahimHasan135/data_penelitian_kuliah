@@ -73,5 +73,5 @@ def main():
             rows=evolve(prof,c,a.grid,a.dx,a.separation,a.tmax,a.dt,p,out)
             evolved.append({"case":c["name"],"initial_E":rows[0][1],"final_E":rows[-1][1],"initial_Q":rows[0][2],"final_Q":rows[-1][2],"initial_width":rows[0][4],"final_width":rows[-1][4]})
         summary["evolution_summary"]=evolved
-    (out/"phase_polarity_summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",encoding="utf-8"); print(json.dumps({"profile_omega":omega,"pair_configurations":len(cases),"evolved":a.execute,"output_dir":str(out),"interpretation":summary["interpretation"]},indent=2,ensure_ascii=False))
+    (out/"phase_polarity_summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",encoding="utf-8"); print(json.dumps({"profile_omega":omega,"pair_configurations":len(cases),"evolved":a.execute,"output_dir":str(out),"interpretation":summary["pair_interpretation"]},indent=2,ensure_ascii=False))
 if __name__=="__main__":main()
