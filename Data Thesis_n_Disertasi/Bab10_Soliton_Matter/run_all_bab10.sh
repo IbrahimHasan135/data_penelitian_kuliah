@@ -105,6 +105,29 @@ else
     skip_step "07f — perbandingan ukuran domain"
 fi
 
+# 08. Nonradial nonlinear shape response: control, base, finer grid, larger box.
+if [[ -f "$MAIN_PROFILE" ]]; then
+    run_step "08a — respons bentuk 3D (deformasi 5%)" "$SCRIPT_DIR/08_3d_shape_stability.py" \
+        --profile "$MAIN_PROFILE" --omega "$OMEGA_TARGET" --deformation 0.05 \
+        --grid 40 --dx 0.6 --tmax 5 --output-dir "$RUN_DIR/08_shape_stability/deformed_base" || true
+    run_step "08b — kontrol bentuk 3D (tanpa deformasi)" "$SCRIPT_DIR/08_3d_shape_stability.py" \
+        --profile "$MAIN_PROFILE" --omega "$OMEGA_TARGET" --deformation 0 \
+        --grid 40 --dx 0.6 --tmax 5 --output-dir "$RUN_DIR/08_shape_stability/control" || true
+    run_step "08c — bentuk 3D pada kisi lebih halus" "$SCRIPT_DIR/08_3d_shape_stability.py" \
+        --profile "$MAIN_PROFILE" --omega "$OMEGA_TARGET" --deformation 0.05 \
+        --grid 60 --dx 0.4 --tmax 5 --output-dir "$RUN_DIR/08_shape_stability/fine" || true
+    run_step "08d — bentuk 3D pada kotak lebih besar" "$SCRIPT_DIR/08_3d_shape_stability.py" \
+        --profile "$MAIN_PROFILE" --omega "$OMEGA_TARGET" --deformation 0.05 \
+        --grid 48 --dx 0.6 --tmax 5 --output-dir "$RUN_DIR/08_shape_stability/large_box" || true
+else
+    for label in "08a — respons bentuk 3D (deformasi 5%)" "08b — kontrol bentuk 3D (tanpa deformasi)" \
+        "08c — bentuk 3D pada kisi lebih halus" "08d — bentuk 3D pada kotak lebih besar"; do skip_step "$label"; done
+fi
+
+# Plot every available result into a figure pack for the thesis chapter.
+run_step "09 — paket gambar Bab 10" "$SCRIPT_DIR/09_plot_bab10_results.py" \
+    "$RUN_DIR" --output-dir "$RUN_DIR/figures" || true
+
 {
     echo "Output directory: $RUN_DIR"
     if ((${#FAILED[@]} == 0)); then
