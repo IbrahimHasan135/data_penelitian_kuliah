@@ -1,0 +1,243 @@
+Bab 10 full run
+Python: /home/ibrohim/Documents/github/data_penelitian_kuliah/venv/bin/python
+Output: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139
+Log: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/run.log
+
+===== 01 — profil soliton utama =====
+{
+  "success_count": 9,
+  "scan_count": 12,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/01_profile_main",
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}
+STATUS: PASS — 01 — profil soliton utama
+
+===== 02 — audit energi dan muatan =====
+{
+  "profiles_audited": 9,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/02_energy_charge",
+  "potential_min_on_finite_scan": {
+    "V": 0.0,
+    "s": 0.0,
+    "chi": 0.0,
+    "scan_s_max": 8.0,
+    "scan_abs_chi_max": 8.0,
+    "warning": "Finite scan cannot prove global boundedness or locate an out-of-box minimum."
+  }
+}
+STATUS: PASS — 02 — audit energi dan muatan
+
+===== 03 — spektrum kestabilan radial =====
+{
+  "profile_omega": 0.879090909090909,
+  "profile_index": 7,
+  "angular_sector": "spherical ell=0 only",
+  "search_method": "multi-shift sparse shift-invert; sampled eigenvalues only",
+  "shift_attempts": [
+    {
+      "sigma": "0.001",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.05",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.25",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.75",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "1.5",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "(0.25+0.25j)",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "(0.25-0.25j)",
+      "status": "converged",
+      "count": 12
+    }
+  ],
+  "requested_modes_per_shift": 12,
+  "sampled_eigenvalue_count": 13,
+  "largest_sampled_real_part": 2.896229263360528e-14,
+  "positive_growth_candidate_detected": false,
+  "conclusion": "A positive sampled real part flags a candidate instability. If none is found, this search is inconclusive and does not establish stability.",
+  "eigenvalues": [
+    {
+      "real": 2.896229263360528e-14,
+      "imag": -0.280151330033069
+    },
+    {
+      "real": 2.896229263360528e-14,
+      "imag": 0.280151330033069
+    },
+    {
+      "real": 1.7226671478187683e-14,
+      "imag": 0.22708863361539394
+    },
+    {
+      "real": 1.7226671478187683e-14,
+      "imag": -0.22708863361539394
+    },
+    {
+      "real": 1.873935034923946e-15,
+      "imag": -0.1491887713751717
+    },
+    {
+      "real": 1.873935034923946e-15,
+      "imag": 0.1491887713751717
+    },
+    {
+      "real": 0.0,
+      "imag": 0.0
+    },
+    {
+      "real": -2.6454533008646308e-17,
+      "imag": -0.0011769526361220255
+    },
+    {
+      "real": -2.6454533008646308e-17,
+      "imag": 0.0011769526361220255
+    },
+    {
+      "real": -9.07715742848314e-15,
+      "imag": 0.12810131977958875
+    },
+    {
+      "real": -9.07715742848314e-15,
+      "imag": -0.12810131977958875
+    },
+    {
+      "real": -1.0389909418928589e-14,
+      "imag": -0.18280296803253
+    },
+    {
+      "real": -1.0389909418928589e-14,
+      "imag": 0.18280296803253
+    }
+  ],
+  "limitations": [
+    "Only modes near the listed shifts were sampled; a farther unstable mode could be missed.",
+    "No ell>0 modes.",
+    "Finite radial box and discretization can create spurious eigenvalues.",
+    "Repeat with different resolution, domain, and shifts before interpreting the spectrum."
+  ],
+  "output": "linear_stability_eigenvalues.csv"
+}
+STATUS: PASS — 03 — spektrum kestabilan radial
+
+===== 04 — evolusi radial terganggu =====
+{
+  "profile_omega": 0.879090909090909,
+  "perturbation": "scale_plus",
+  "amplitude": 0.01,
+  "dt": 0.006317119393556538,
+  "dr": 0.039488320355951054,
+  "rmax": 35.5,
+  "steps": 3166,
+  "relative_energy_drift": 6.453976380699734e-07,
+  "relative_charge_drift": 4.939263477032787e-16,
+  "radius_ratio": [
+    1.0,
+    1.0034844800473544
+  ],
+  "center_ratio": [
+    0.9862556920224412,
+    1.0
+  ],
+  "chi_energy_initial": 0.07351092480101432,
+  "chi_energy_final": 0.0755051365076186,
+  "boundary": "Dirichlet at finite rmax; inspect reflected radiation; enlarge domain and refine dt/dr for convergence",
+  "warning": "A single run is not proof of nonlinear stability."
+}
+STATUS: PASS — 04 — evolusi radial terganggu
+
+===== 05 — fase, muatan, dan evolusi pasangan 3D =====
+{
+  "profile_omega": 0.879090909090909,
+  "pair_configurations": 6,
+  "evolved": true,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/05_phase_polarity",
+  "interpretation": "Pair fields are superposed approximate initial data. Relative-phase energy differences are interaction diagnostics, not a derived force law."
+}
+STATUS: PASS — 05 — fase, muatan, dan evolusi pasangan 3D
+
+===== 06 — respons gelombang pada chi =====
+{
+  "probe_count": 12,
+  "chi_center": -0.048365656868470545,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/06_medium_response",
+  "index_interpretation": "sqrt(k_local^2)/k_vac is reported only as a phase-index proxy; it is not yet an independently established optical index or gravity law."
+}
+STATUS: PASS — 06 — respons gelombang pada chi
+
+===== 07a — profil resolusi rendah (R=30) =====
+{
+  "success_count": 9,
+  "scan_count": 12,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_resolution/coarse",
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}
+STATUS: PASS — 07a — profil resolusi rendah (R=30)
+
+===== 07b — profil resolusi tinggi (R=30) =====
+{
+  "success_count": 9,
+  "scan_count": 12,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_resolution/fine",
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}
+STATUS: PASS — 07b — profil resolusi tinggi (R=30)
+
+===== 07c — perbandingan resolusi =====
+{
+  "runs_compared": 2,
+  "reference_profile": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_resolution/fine/profile_branch.npz",
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_resolution/audit"
+}
+STATUS: PASS — 07c — perbandingan resolusi
+
+===== 07d — profil domain pendek (R=24) =====
+{
+  "success_count": 8,
+  "scan_count": 12,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/short",
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}
+STATUS: PASS — 07d — profil domain pendek (R=24)
+
+===== 07e — profil domain panjang (R=36) =====
+{
+  "success_count": 9,
+  "scan_count": 12,
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long",
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}
+STATUS: PASS — 07e — profil domain panjang (R=36)
+
+===== 07f — perbandingan ukuran domain =====
+{
+  "runs_compared": 2,
+  "reference_profile": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long/profile_branch.npz",
+  "output_dir": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/audit"
+}
+STATUS: PASS — 07f — perbandingan ukuran domain
+Output directory: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139
+Overall status: ALL REQUESTED RUNS COMPLETED
+
+Ringkasan status: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/run_status.txt
+Log lengkap: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/run.log
+Folder hasil: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139

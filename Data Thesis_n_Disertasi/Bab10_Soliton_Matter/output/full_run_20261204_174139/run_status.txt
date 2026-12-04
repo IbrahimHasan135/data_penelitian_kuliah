@@ -1,0 +1,2 @@
+Output directory: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139
+Overall status: ALL REQUESTED RUNS COMPLETED

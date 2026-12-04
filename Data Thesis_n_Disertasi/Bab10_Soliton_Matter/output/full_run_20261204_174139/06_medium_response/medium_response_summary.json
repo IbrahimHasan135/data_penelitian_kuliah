@@ -1,0 +1,24 @@
+{
+  "profile_omega": 0.879090909090909,
+  "parameters": [
+    1.0,
+    1.0,
+    0.5,
+    0.8,
+    0.1,
+    0.05
+  ],
+  "probe_range": [
+    1.05,
+    2.0
+  ],
+  "chi_center": -0.048365656868470545,
+  "chi_tail": -3.841999127459209e-29,
+  "model_equation": "u''+[Omega^2-m^2-g*h(r)]u=0 for l=0, with u=r*deltaPsi",
+  "index_interpretation": "sqrt(k_local^2)/k_vac is reported only as a phase-index proxy; it is not yet an independently established optical index or gravity law.",
+  "long_range_note": "For Mchi>0 the far-field chi tail is expected to decay exponentially. Test Mchi -> 0 separately only if the vacuum and energy remain acceptable.",
+  "outputs": [
+    "medium_probe.csv",
+    "medium_response_summary.json"
+  ]
+}

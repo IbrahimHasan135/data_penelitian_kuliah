@@ -1,0 +1,23 @@
+{
+  "profile_omega": 0.879090909090909,
+  "perturbation": "scale_plus",
+  "amplitude": 0.01,
+  "dt": 0.006317119393556538,
+  "dr": 0.039488320355951054,
+  "rmax": 35.5,
+  "steps": 3166,
+  "relative_energy_drift": 6.453976380699734e-07,
+  "relative_charge_drift": 4.939263477032787e-16,
+  "radius_ratio": [
+    1.0,
+    1.0034844800473544
+  ],
+  "center_ratio": [
+    0.9862556920224412,
+    1.0
+  ],
+  "chi_energy_initial": 0.07351092480101432,
+  "chi_energy_final": 0.0755051365076186,
+  "boundary": "Dirichlet at finite rmax; inspect reflected radiation; enlarge domain and refine dt/dr for convergence",
+  "warning": "A single run is not proof of nonlinear stability."
+}

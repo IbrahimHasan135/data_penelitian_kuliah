@@ -1,0 +1,34 @@
+{
+  "parameter_order": [
+    "m",
+    "alpha",
+    "beta",
+    "Mchi",
+    "lambda_chi",
+    "g"
+  ],
+  "parameters": [
+    1.0,
+    1.0,
+    0.5,
+    0.8,
+    0.1,
+    0.05
+  ],
+  "accepted_nontrivial_profiles": 9,
+  "rejected_near_vacuum_profiles": 0,
+  "finite_box_potential_minimum": {
+    "V": 0.0,
+    "s": 0.0,
+    "chi": 0.0,
+    "scan_s_max": 8.0,
+    "scan_abs_chi_max": 8.0,
+    "warning": "Finite scan cannot prove global boundedness or locate an out-of-box minimum."
+  },
+  "absolute_stability_screen": "E<m|Q| is a decay-threshold comparison, not a proof of classical/dynamical stability.",
+  "slope_screen": "dQ/domega is estimated only along contiguous accepted profile points and remains a screening diagnostic; coupled spectrum and nonlinear evolution are also needed.",
+  "outputs": [
+    "energy_charge_audit.csv",
+    "energy_charge_summary.json"
+  ]
+}

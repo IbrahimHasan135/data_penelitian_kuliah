@@ -1,0 +1,53 @@
+{
+  "reference_profile": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long/profile_branch.npz",
+  "omega_target": 0.879090909090909,
+  "omega_selected": 0.879090909090909,
+  "parameters": [
+    1.0,
+    1.0,
+    0.5,
+    0.8,
+    0.1,
+    0.05
+  ],
+  "grid_metadata": [
+    {
+      "profile_file": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/short/profile_branch.npz",
+      "points": 400,
+      "rmax": 24.0,
+      "dr": 0.06015012531328321
+    },
+    {
+      "profile_file": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long/profile_branch.npz",
+      "points": 600,
+      "rmax": 36.0,
+      "dr": 0.060099999999999994
+    }
+  ],
+  "dr_relative_tolerance": 0.002,
+  "comparison_kind": "domain_only_at_matched_spacing",
+  "common_radial_domain": 24.0,
+  "comparisons": [
+    {
+      "profile_file": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/short/profile_branch.npz",
+      "omega_selected": 0.879090909090909,
+      "E": 217.52482727433912,
+      "Q": 226.35856920686345,
+      "relative_E_to_reference": -2.349847009765921e-08,
+      "relative_Q_to_reference": -2.634584241253807e-08,
+      "relative_L2_f_to_reference": 3.616493797852419e-05,
+      "relative_L2_h_to_reference": 1.5599988304025817e-05
+    },
+    {
+      "profile_file": "/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long/profile_branch.npz",
+      "omega_selected": 0.879090909090909,
+      "E": 217.5248323858399,
+      "Q": 226.3585751704708,
+      "relative_E_to_reference": 0.0,
+      "relative_Q_to_reference": 0.0,
+      "relative_L2_f_to_reference": 0.0,
+      "relative_L2_h_to_reference": 0.0
+    }
+  ],
+  "interpretation": "Differences estimate numerical sensitivity. A domain-only comparison requires approximately matched radial spacing; otherwise the effects are confounded."
+}

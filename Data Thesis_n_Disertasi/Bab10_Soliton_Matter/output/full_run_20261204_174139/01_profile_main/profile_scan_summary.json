@@ -1,0 +1,65 @@
+{
+  "model": "coupled complex Psi and real chi; radial stationary ansatz",
+  "parameters": {
+    "m": 1.0,
+    "alpha": 1.0,
+    "beta": 0.5,
+    "Mchi": 0.8,
+    "lambdachi": 0.1,
+    "g": 0.05
+  },
+  "omega_scan": [
+    0.72,
+    0.7427272727272727,
+    0.7654545454545454,
+    0.7881818181818181,
+    0.8109090909090909,
+    0.8336363636363636,
+    0.8563636363636363,
+    0.879090909090909,
+    0.9018181818181819,
+    0.9245454545454546,
+    0.9472727272727273,
+    0.97
+  ],
+  "accepted_nontrivial_profile_count": 9,
+  "bvp_solver_converged_count": 12,
+  "rejected_or_failed_omegas": [
+    {
+      "omega": 0.72,
+      "solver_converged": true,
+      "reason": "profile is sign-changing or has non-positive core"
+    },
+    {
+      "omega": 0.7427272727272727,
+      "solver_converged": true,
+      "reason": "profile is sign-changing or has non-positive core"
+    },
+    {
+      "omega": 0.7654545454545454,
+      "solver_converged": true,
+      "reason": "near-vacuum profile rejected by min-core-amplitude"
+    }
+  ],
+  "solver_messages": [
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy.",
+    "The algorithm converged to the desired accuracy."
+  ],
+  "min_core_amplitude": 0.0001,
+  "outputs": [
+    "profile_branch.npz",
+    "profile_branch.csv",
+    "example_profile.png"
+  ],
+  "warning": "Only accepted nontrivial profiles are marked success; BVP convergence does not establish stability or physical validity."
+}

@@ -1,0 +1,138 @@
+{
+  "profile_omega": 0.879090909090909,
+  "isolated_lump_charge_formula": 226.35857512711547,
+  "isolated_lump_energy_from_grid": 217.5197319617956,
+  "isolated_lump_charge_from_grid": 226.3585751271155,
+  "global_phase_rotation_checks": [
+    {
+      "global_phase_rad": 0.0,
+      "energy_difference": 0.0,
+      "charge_difference": 0.0
+    },
+    {
+      "global_phase_rad": 1.5707963267948966,
+      "energy_difference": 0.0,
+      "charge_difference": 0.0
+    },
+    {
+      "global_phase_rad": 3.141592653589793,
+      "energy_difference": 0.0,
+      "charge_difference": 0.0
+    },
+    {
+      "global_phase_rad": 4.71238898038469,
+      "energy_difference": 0.0,
+      "charge_difference": 0.0
+    }
+  ],
+  "charge_conjugation_check": {
+    "energy_difference": 0.0,
+    "charge_sum_should_be_zero": 0.0,
+    "original_charge": 226.3585751271155,
+    "conjugate_charge": -226.3585751271155
+  },
+  "interpretation_of_polarity": "The sign of global Noether charge is tested. It is not yet identified as electric polarity and the scalar model has no vector polarization degree of freedom.",
+  "pair_cases": [
+    {
+      "name": "same_phase_0pi",
+      "relative_phase_rad": 0.0,
+      "second_lump_polarity": 1,
+      "initial_energy": 442.27707454671975,
+      "initial_total_Noether_charge": 463.69090881385586
+    },
+    {
+      "name": "same_phase_0.5pi",
+      "relative_phase_rad": 1.5707963267948966,
+      "second_lump_polarity": 1,
+      "initial_energy": 433.3547203625192,
+      "initial_total_Noether_charge": 452.6576357710058
+    },
+    {
+      "name": "same_phase_1pi",
+      "relative_phase_rad": 3.141592653589793,
+      "second_lump_polarity": 1,
+      "initial_energy": 424.3721357407939,
+      "initial_total_Noether_charge": 441.6243627281557
+    },
+    {
+      "name": "same_phase_1.5pi",
+      "relative_phase_rad": 4.71238898038469,
+      "second_lump_polarity": 1,
+      "initial_energy": 433.3547203625192,
+      "initial_total_Noether_charge": 452.6576357710058
+    },
+    {
+      "name": "opposite_charge_phase_0pi",
+      "relative_phase_rad": 0.0,
+      "second_lump_polarity": -1,
+      "initial_energy": 432.57782451723244,
+      "initial_total_Noether_charge": 0.02325113785058056
+    },
+    {
+      "name": "opposite_charge_phase_1pi",
+      "relative_phase_rad": 3.141592653589793,
+      "second_lump_polarity": -1,
+      "initial_energy": 434.0713857702812,
+      "initial_total_Noether_charge": 0.023251137850531445
+    }
+  ],
+  "pair_interpretation": "Pair fields are superposed approximate initial data. Relative-phase energy differences are interaction diagnostics, not a derived force law.",
+  "evolved": true,
+  "boundary": "3D periodic box; increase box size and vary dx/dt to check wraparound and discretization.",
+  "evolution_summary": [
+    {
+      "case": "same_phase_0pi",
+      "initial_E": 442.27707454671975,
+      "final_E": 442.23719829718635,
+      "initial_Q": 463.69090881385586,
+      "final_Q": 463.69090881385586,
+      "initial_width": 6.2429136990210035,
+      "final_width": 6.235556795349444
+    },
+    {
+      "case": "same_phase_0.5pi",
+      "initial_E": 433.3547203625192,
+      "final_E": 433.3293819480733,
+      "initial_Q": 452.6576357710058,
+      "final_Q": 452.6576357710058,
+      "initial_width": 6.29276274526984,
+      "final_width": 6.290617403605777
+    },
+    {
+      "case": "same_phase_1pi",
+      "initial_E": 424.3721357407939,
+      "final_E": 424.3583884355883,
+      "initial_Q": 441.6243627281557,
+      "final_Q": 441.6243627281557,
+      "initial_width": 6.3446811029115056,
+      "final_width": 6.348134471627801
+    },
+    {
+      "case": "same_phase_1.5pi",
+      "initial_E": 433.3547203625192,
+      "final_E": 433.3291059528411,
+      "initial_Q": 452.6576357710058,
+      "final_Q": 452.6576357710058,
+      "initial_width": 6.29276274526984,
+      "final_width": 6.291318056841798
+    },
+    {
+      "case": "opposite_charge_phase_0pi",
+      "initial_E": 432.57782451723244,
+      "final_E": 432.55638853087095,
+      "initial_Q": 0.02325113785058056,
+      "final_Q": 0.023251137850482332,
+      "initial_width": 6.2429136990210035,
+      "final_width": 6.273731924204594
+    },
+    {
+      "case": "opposite_charge_phase_1pi",
+      "initial_E": 434.0713857702812,
+      "final_E": 434.0405734891213,
+      "initial_Q": 0.023251137850531445,
+      "final_Q": 0.02325113785058056,
+      "initial_width": 6.3446811029115056,
+      "final_width": 6.308058820177744
+    }
+  ]
+}

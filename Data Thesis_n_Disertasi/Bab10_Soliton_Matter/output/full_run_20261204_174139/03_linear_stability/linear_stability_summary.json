@@ -1,0 +1,109 @@
+{
+  "profile_omega": 0.879090909090909,
+  "profile_index": 7,
+  "angular_sector": "spherical ell=0 only",
+  "search_method": "multi-shift sparse shift-invert; sampled eigenvalues only",
+  "shift_attempts": [
+    {
+      "sigma": "0.001",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.05",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.25",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "0.75",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "1.5",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "(0.25+0.25j)",
+      "status": "converged",
+      "count": 12
+    },
+    {
+      "sigma": "(0.25-0.25j)",
+      "status": "converged",
+      "count": 12
+    }
+  ],
+  "requested_modes_per_shift": 12,
+  "sampled_eigenvalue_count": 13,
+  "largest_sampled_real_part": 2.896229263360528e-14,
+  "positive_growth_candidate_detected": false,
+  "conclusion": "A positive sampled real part flags a candidate instability. If none is found, this search is inconclusive and does not establish stability.",
+  "eigenvalues": [
+    {
+      "real": 2.896229263360528e-14,
+      "imag": -0.280151330033069
+    },
+    {
+      "real": 2.896229263360528e-14,
+      "imag": 0.280151330033069
+    },
+    {
+      "real": 1.7226671478187683e-14,
+      "imag": 0.22708863361539394
+    },
+    {
+      "real": 1.7226671478187683e-14,
+      "imag": -0.22708863361539394
+    },
+    {
+      "real": 1.873935034923946e-15,
+      "imag": -0.1491887713751717
+    },
+    {
+      "real": 1.873935034923946e-15,
+      "imag": 0.1491887713751717
+    },
+    {
+      "real": 0.0,
+      "imag": 0.0
+    },
+    {
+      "real": -2.6454533008646308e-17,
+      "imag": -0.0011769526361220255
+    },
+    {
+      "real": -2.6454533008646308e-17,
+      "imag": 0.0011769526361220255
+    },
+    {
+      "real": -9.07715742848314e-15,
+      "imag": 0.12810131977958875
+    },
+    {
+      "real": -9.07715742848314e-15,
+      "imag": -0.12810131977958875
+    },
+    {
+      "real": -1.0389909418928589e-14,
+      "imag": -0.18280296803253
+    },
+    {
+      "real": -1.0389909418928589e-14,
+      "imag": 0.18280296803253
+    }
+  ],
+  "limitations": [
+    "Only modes near the listed shifts were sampled; a farther unstable mode could be missed.",
+    "No ell>0 modes.",
+    "Finite radial box and discretization can create spurious eigenvalues.",
+    "Repeat with different resolution, domain, and shifts before interpreting the spectrum."
+  ],
+  "output": "linear_stability_eigenvalues.csv"
+}

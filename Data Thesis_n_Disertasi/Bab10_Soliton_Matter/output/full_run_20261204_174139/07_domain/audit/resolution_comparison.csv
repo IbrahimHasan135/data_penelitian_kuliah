@@ -1,0 +1,3 @@
+profile_file,omega_selected,E,Q,relative_E_to_reference,relative_Q_to_reference,relative_L2_f_to_reference,relative_L2_h_to_reference
+/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/short/profile_branch.npz,0.879090909090909,217.52482727433912,226.35856920686345,-2.349847009765921e-08,-2.634584241253807e-08,3.616493797852419e-05,1.5599988304025817e-05
+/home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_174139/07_domain/long/profile_branch.npz,0.879090909090909,217.5248323858399,226.3585751704708,0.0,0.0,0.0,0.0

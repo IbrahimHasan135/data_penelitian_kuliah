@@ -1,0 +1,14 @@
+Output directory: /home/ibrohim/Documents/github/data_penelitian_kuliah/Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/full_run_20261204_173706
+Overall status: SOME RUNS FAILED OR WERE SKIPPED
+ - 01 — profil soliton utama (exit 1)
+ - 02 — audit energi dan muatan (prerequisite failed)
+ - 03 — spektrum kestabilan radial (prerequisite failed)
+ - 04 — evolusi radial terganggu (prerequisite failed)
+ - 05 — fase, muatan, dan evolusi pasangan 3D (prerequisite failed)
+ - 06 — respons gelombang pada chi (prerequisite failed)
+ - 07a — profil resolusi rendah (R=30) (exit 1)
+ - 07b — profil resolusi tinggi (R=30) (prerequisite failed)
+ - 07c — perbandingan resolusi (prerequisite failed)
+ - 07d — profil domain pendek (R=24) (exit 1)
+ - 07e — profil domain panjang (R=36) (prerequisite failed)
+ - 07f — perbandingan ukuran domain (prerequisite failed)
