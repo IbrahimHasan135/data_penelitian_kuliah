@@ -23,6 +23,15 @@ Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 
    Menghasilkan solusi BVP radial jika solver konvergen, `profile_branch.npz`, tabel CSV, dan satu plot profil. Parameter bawaan memakai `g=0.05`, `Mchi=0.8`, `lambda_chi=0.1`. Jika solver gagal, jangan lanjut menganggap kegagalan itu bukti model mustahil: coba rentang frekuensi/grid yang berbeda dan periksa sensitivitas parameter.
 
+   Untuk perbandingan Bab 10 yang adil, jalankan juga baseline tanpa respons dan simpan terpisah:
+
+   ```bash
+   python "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/01_solve_profiles.py" --g 0 --output-dir "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/baseline_g0"
+   python "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/01_solve_profiles.py" --g 0.05 --output-dir "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/coupled_g005"
+   ```
+
+   Masukkan `--profile ".../output/coupled_g005/profile_branch.npz"` ke skrip 02–06 untuk menganalisis cabang gabungan; ulangi dengan `baseline_g0/profile_branch.npz` untuk kontrol p4–q6. Jangan membandingkan hasil dengan parameter lain berubah sekaligus.
+
 2. **Audit energi, muatan, ambang peluruhan, dan minimum potensial terbatas**
 
    ```bash
