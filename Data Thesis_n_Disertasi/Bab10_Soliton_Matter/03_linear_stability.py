@@ -30,7 +30,9 @@ def main():
     Kuf=diags(-g*f); Kfu=diags(-2*g*f)
     K=bmat([[Kuu,Z,Kuf],[Z,Kvv,Z],[Kfu,Z,Kzz]],format="csr")
     C=bmat([[Z,(-2*w)*I,Z],[(2*w)*I,Z,Z],[Z,Z,Z]],format="csr")
-    Astate=bmat([[Z,identity(3*n,format="csr")],[K,C]],format="csr")
+    Z3=identity(3*n,format="csr")*0.0
+    I3=identity(3*n,format="csr")
+    Astate=bmat([[Z3,I3],[K,C]],format="csr")
     nev=min(max(2,a.modes),Astate.shape[0]-2)
     vals=eigs(Astate,k=nev,which="LR",return_eigenvectors=False,tol=1e-7,maxiter=20000)
     vals=sorted(vals,key=lambda z:z.real,reverse=True); out=Path(a.output_dir); out.mkdir(parents=True,exist_ok=True)
