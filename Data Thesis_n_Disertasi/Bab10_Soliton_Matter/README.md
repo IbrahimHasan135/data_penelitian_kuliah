@@ -11,6 +11,14 @@ source venv/bin/activate
 python -m pip install -r "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/requirements.txt"
 ```
 
+Untuk menjalankan rangkaian percobaan 1–7 sekaligus dan menaruh semua hasil pada satu folder bertanggal:
+
+```bash
+bash "Data Thesis_n_Disertasi/Bab10_Soliton_Matter/run_all_bab10.sh"
+```
+
+Runner otomatis memakai `venv/bin/python` di root repository jika tersedia. Proses uji pasangan 3D dan beberapa pemindaian profil dapat memerlukan waktu lebih lama. Kemajuan tampil di terminal dan disimpan ke `run.log`; status akhir ada di `run_status.txt`.
+
 Semua hasil masuk ke `Data Thesis_n_Disertasi/Bab10_Soliton_Matter/output/`.
 
 ## Urutan simulasi
